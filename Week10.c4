@@ -1,0 +1,61 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *arr;
+    int n, new_n, i;
+
+    printf("Enter initial number of elements: ");
+    scanf("%d", &n);
+
+    // Allocate memory using malloc
+    arr = (int*)malloc(n * sizeof(int));
+    if(arr == NULL) {
+        printf("Memory allocation failed.\n");
+        return 1;
+    }
+
+    // Input elements
+    printf("Enter %d elements: ", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    // Display elements
+    printf("Original array: ");
+    for(i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+
+    // Resize array using realloc
+    printf("Enter new size of array: ");
+    scanf("%d", &new_n);
+    arr = (int*)realloc(arr, new_n * sizeof(int));
+    if(arr == NULL) {
+        printf("Memory reallocation failed.\n");
+        return 1;
+    }
+
+    // Input new elements if the size increased
+    if(new_n > n) {
+        printf("Enter %d new elements: ", new_n - n);
+        for(i = n; i < new_n; i++) {
+            scanf("%d", &arr[i]);
+        }
+    }
+
+    // Display resized array
+    printf("Resized array: ");
+    for(i = 0; i < new_n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+
+    // Free memory
+    free(arr);
+
+    return 0;
+}
+
+
